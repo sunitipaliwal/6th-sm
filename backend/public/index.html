@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Mini Flipkart</title>
+</head>
+<body>
+
+<h2>Mini Flipkart Store</h2>
+
+<div id="products"></div>
+
+<div id="details"></div>
+
+<script>
+
+fetch("/products")
+  .then(res => res.json())
+  .then(data => {
+    const container = document.getElementById("products")
+
+    data.forEach(product => {
+      const div = document.createElement("div")
+
+      div.innerHTML = `
+        <h3>${product.name}</h3>
+        <p>₹${product.price}</p>
+        <button onclick="showDetails(${product.id})">View Details</button>
+        <hr>
+      `
+
+      container.appendChild(div)
+    })
+  })
+
+function showDetails(id) {
+  fetch("/product/" + id)
+    .then(res => res.json())
+    .then(product => {
+      document.getElementById("details").innerHTML = `
+        <h2>${product.name}</h2>
+        <p>Price: ₹${product.price}</p>
+        <p>Offer: ${product.offer}</p>
+        <p>${product.description}</p>
+      `
+    })
+}
+
+</script>
+
+</body>
+</html>
